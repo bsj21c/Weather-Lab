@@ -1,3 +1,5 @@
+import {Precomposition2} from './weather-video';
+import {Precomposition} from './weather-voice';
 import {Audio} from '@remotion/media';
 import React from 'react';
 import {AbsoluteFill,Composition,staticFile,useCurrentFrame,Sequence,interpolate} from 'remotion';
@@ -9,12 +11,15 @@ import {NewsBrief} from './news-brief.jsx';
 import {DataChartWithMap} from './data-chart.jsx';
 import {ReelsCaption} from './reels-caption.jsx';
 import {CardNews} from './card-news.jsx';
+import {CardToday,cardTodayFrames} from './card-today.jsx';
 import {ProductPromo} from './product-promo.jsx';
 import {StudyPromo} from './study-promo.jsx';
 import {MapStory} from './map-story.jsx';
 import {MapStory3D} from './map-story-3d.jsx';
 import {BIKE_FRAMES,MapStoryBike} from './map-story-bike.jsx';
 import {WeatherVideo,calculateWeather} from './weather-video.tsx';
+import {WeatherVoice} from './weather-voice.tsx';
+import heamiWeather from './weather-voice.data.json';
 const words=['신림동에 눈이 내려요.','외출 전, 미끄러운 길을 조심하세요.'];
 function Forecast({answer=false,cylinderTitle=false}){
  const f=useCurrentFrame(), t=f/30;
@@ -94,13 +99,22 @@ export const Root=()=><>{['Practice','Answer'].map(id=><Composition key={id} id=
   {type:'body',title:'한 달이면\n10시간',bullets:['20분 × 30일 = 600분','달력에 매일 체크하기'],visual:'calendar'},
   {type:'cta',title:'저장 · 공유',sub:'오늘부터 20분'},
  ]}}/>
+ <Composition id="CardToday" component={CardToday} durationInFrames={cardTodayFrames(7)} fps={30} width={1080} height={1080} defaultProps={{slides:[
+  {type:'cover',title:['하루 동안','말로 만든 영상'],sub:'2026년 12월 29일 작업 기록',image:'bike',credit:'건물 국토교통부 GIS건물통합정보 · 지도 © OpenStreetMap contributors'},
+  {type:'prompt',image:'building',prompt:'(건물 자료를) 넣었어.',result:'서울 건물 약 3만 6천 채를\n높이에 맞춰 세웠습니다'},
+  {type:'prompt',dark:true,image:'icons',prompt:'자기주도학습과 관련된 적절한 아이콘 생성해서 넣어줘.',result:'목표부터 되돌아보기까지\n아이콘 4개를 새로 그렸습니다'},
+  {type:'prompt',image:'polaroid',prompt:'Polaroid Pictures로 note_*, timer_* 붙은 파일로 넣어줘.',result:'필기와 공부 기록이\n즉석 사진으로 붙습니다'},
+  {type:'prompt',dark:true,image:'orbit',prompt:'Orbit Lock 제품명 처음 화면에\n이 효과로 넣어줘.',result:'점 3개가 돌다 부딪히면\n"진공관"이 나타납니다'},
+  {type:'prompt',image:'bike',prompt:'mapstory를 자전거를 타고 가는 시점으로 변경해줘',result:'강남역에서 한강공원까지\n4.2km를 달립니다'},
+  {type:'end',title:'영상 두 편,\n깃허브까지',items:[['polaroid','진공관 홍보 영상','46초, 가로 화면'],['bike','자전거 지도 영상','42초, 가로 화면']]},
+ ]}}/>
  <Composition id="ProductPromo" component={StudyPromo} durationInFrames={1393} fps={30} width={1920} height={1080} defaultProps={{
   brand:'진공관',
   meaning:['진짜','공부','관리'],
   name:'자기주도학습실',
   photo:'room-2.jpg',
   focus:{text:'자기주도',tag:'진짜 공부'},
-  timer:'timer-daily.png',
+  timer:'timer-daily-soft.png',
   headline:'스스로 세우고 스스로 채우는 공부',
   steps:[
    {icon:'goal',label:'목표 세우기'},
@@ -110,21 +124,21 @@ export const Root=()=><>{['Practice','Answer'].map(id=><Composition key={id} id=
   ],
   study:{
    title:'하루 공부시간',
-   total:1093,
+   total:793,
    subjects:[
-    {label:'자료해석',value:590},
-    {label:'계산연습',value:215},
-    {label:'국제경제학',value:196},
-    {label:'영어',value:90},
+    {label:'자료해석',value:430},
+    {label:'계산연습',value:156},
+    {label:'국제경제학',value:142},
+    {label:'영어',value:65},
    ],
-   source:'공부 타이머 앱 기록 · 10월 19일',
+   source:'예시 수치입니다',
   },
   photos:{
    title:'손으로 쓰고 시간으로 남기고',
    items:[
     {src:'note-ipad.webp',caption:'아이패드 필기',size:[951,928],crop:[20,85,630]},
     {src:'note-notebook.webp',caption:'노트 정리',size:[1468,970],crop:[390,20,760]},
-    {src:'timer-daily.png',caption:'하루 기록',size:[455,985],crop:[12,125,430]},
+    {src:'timer-daily-soft.png',caption:'하루 기록',size:[455,985],crop:[12,125,430]},
     {src:'timer-weekly.png',caption:'한 주 기록',size:[826,1027],crop:[45,145,742]},
    ],
   },
@@ -217,4 +231,22 @@ export const Root=()=><>{['Practice','Answer'].map(id=><Composition key={id} id=
    credit: '© OpenStreetMap contributors'
   }}
  />
-	 <Composition id="WeatherVideo" component={WeatherVideo} calculateMetadata={calculateWeather} durationInFrames={450} fps={30} width={1080} height={1920} defaultProps={{lat:null,lon:null,weather:null,error:null}}/></>;
+	 <Composition id="WeatherVoice" component={WeatherVoice} durationInFrames={570} fps={30} width={1080} height={1920} defaultProps={{lat:null,lon:null,weather:heamiWeather,error:null}}/>
+	 <Composition id="WeatherVideo" component={WeatherVideo} calculateMetadata={calculateWeather} durationInFrames={630} fps={30} width={1080} height={1920} defaultProps={{lat:null,lon:null,weather:heamiWeather,error:null}}/>
+ <Composition
+  id="Precomposition"
+  component={Precomposition}
+  durationInFrames={570}
+  fps={30}
+  width={1080}
+  height={1920}
+ />
+ <Composition
+  id="Precomposition2"
+  component={Precomposition2}
+  durationInFrames={630}
+  fps={30}
+  width={1080}
+  height={1920}
+ />
+</>;

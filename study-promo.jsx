@@ -4,6 +4,7 @@ import {BracketFocus} from './bracket-focus.element.tsx';
 import {OrbitLock} from './orbit-lock.element.tsx';
 import {PolaroidPictures} from './polaroid-pictures.element.tsx';
 import {Follow, Likes, People, Reels} from './study-social.jsx';
+import {PromoCaptions, PromoVoice} from './study-captions.jsx';
 import {SpeedLines} from './speed-lines.element.tsx';
 
 const SKY = '#D9EBF3';
@@ -207,12 +208,16 @@ const Phone = ({src, hold}) => {
 	);
 };
 
+// 아래쪽 자막 자리를 비우려고 장면을 조금 줄임
+const Lift = ({children, off}) => off ? children : <AbsoluteFill style={{scale: '0.9', transformOrigin: '50% 0'}}>{children}</AbsoluteFill>;
+
 const Timer = ({timer, study, hold}) => {
 	const frame = useCurrentFrame();
 	const total = interpolate(frame, [MOVE + 14, MOVE + 44], [0, study.total], {...clamp, easing: out});
 	return (
 		<Scene>
 			<SpeedLines name="스피드 라인" durationInFrames={hold ? 200 : MOVE + 6} color={BLUE} centerY={540} innerWidth={760} innerHeight={1240} reach={1500} />
+			<Lift off={hold}>
 			<Phone src={timer} hold={hold} />
 			{hold ? null : (
 			<div style={{position: 'absolute', left: 690, top: 118}}>
@@ -224,6 +229,7 @@ const Timer = ({timer, study, hold}) => {
 				<Rise delay={MOVE + 50} style={{fontSize: 30, fontWeight: 700, color: '#3B5A6E', marginTop: 44}}>{study.source}</Rise>
 			</div>
 			)}
+			</Lift>
 		</Scene>
 	);
 };
@@ -287,11 +293,13 @@ export const StudyPromo = ({brand, meaning, name, focus, photos, likes, people, 
 			<Sequence name="4 공부시간 차트" from={TIMER} durationInFrames={PHOTOS - TIMER}><Timer timer={timer} study={study} /></Sequence>
 			<Sequence name="5 폴라로이드 사진" from={PHOTOS} durationInFrames={EXAMS - PHOTOS}><Photos photos={photos} /></Sequence>
 			<Sequence name="6 시험 종류 차트" from={EXAMS} durationInFrames={LIKES - EXAMS}><Exams exams={exams} /></Sequence>
-			<Sequence name="7 좋아요" from={LIKES} durationInFrames={PEOPLE - LIKES}><Scene><Likes {...likes} /></Scene></Sequence>
-			<Sequence name="8 함께하는 사람들" from={PEOPLE} durationInFrames={REELS - PEOPLE}><Scene><People {...people} /></Scene></Sequence>
-			<Sequence name="9 릴스 화면" from={REELS} durationInFrames={FOLLOW - REELS}><Scene><Reels {...reels} brand={brand} first={<Hero brand={brand} meaning={meaning} name={name} photo={photo} />} second={<Timer timer={timer} study={study} hold />} /></Scene></Sequence>
+			<Sequence name="7 좋아요" from={LIKES} durationInFrames={PEOPLE - LIKES}><Lift><Scene><Likes {...likes} /></Scene></Lift></Sequence>
+			<Sequence name="8 함께하는 사람들" from={PEOPLE} durationInFrames={REELS - PEOPLE}><Lift><Scene><People {...people} /></Scene></Lift></Sequence>
+			<Sequence name="9 릴스 화면" from={REELS} durationInFrames={FOLLOW - REELS}><Lift><Scene><Reels {...reels} brand={brand} first={<Hero brand={brand} meaning={meaning} name={name} photo={photo} />} second={<Timer timer={timer} study={study} hold />} /></Scene></Lift></Sequence>
 			<Sequence name="10 공식 사이트 카드" from={FOLLOW} durationInFrames={CTA - FOLLOW}><Scene><Follow {...follow} brand={brand} name={name} photo={photo} /></Scene></Sequence>
 			<Sequence name="11 시작 버튼" from={CTA} durationInFrames={durationInFrames - CTA}><Start brand={brand} name={name} photo={photo} closing={closing} cta={cta} /></Sequence>
+			<PromoCaptions />
+			<PromoVoice />
 		</AbsoluteFill>
 	);
 };

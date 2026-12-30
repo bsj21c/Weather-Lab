@@ -3,3 +3,5 @@ out/
 .env
 .env.*
 *.zip
+public/*.mp3
+public/*.wav

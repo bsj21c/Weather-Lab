@@ -1,7 +1,7 @@
 import { MapStory } from './map-story';
 import React from 'react';
 import {
-	AbsoluteFill, Easing, Interactive, Sequence, Track, interpolate, spring, useCurrentFrame, useVideoConfig,
+	AbsoluteFill, Audio, Easing, Interactive, staticFile, Sequence, Track, interpolate, spring, useCurrentFrame, useVideoConfig,
 	type CalculateMetadataFunction,
 } from 'remotion';
 import {loadFont} from '@remotion/google-fonts/NotoSansKR';
@@ -11,7 +11,7 @@ const {fontFamily: noto, waitUntilDone} = loadFont('normal', {weights: ['700', '
 const FONT = `${noto}, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif`;
 const CITY_HALL = {lat: 37.5663, lon: 126.9779, place: '서울시청'};
 const YELLOW = '#FFD43B';
-const LOOP = 450;
+const LOOP = 630;
 
 type Kind = 'clear' | 'clouds' | 'rain' | 'thunder' | 'snow' | 'mist';
 type Day = {date: string; kind: Kind; max: number; min: number};
@@ -423,10 +423,10 @@ const DayColumn = Interactive.create({
 const NowScene: React.FC = () => {
 	const frame = useCurrentFrame();
 	return (
-		<div style={{display: frame >= 156 && frame < 384 ? 'none' : 'contents'}}>
-			<ShaderText name="현재 제목 위" delay={0} duration={40} intensity={1} text="지금 {지역}" style={{position: 'absolute', top: 222, left: 72, width: 936, textAlign: 'center', whiteSpace: 'nowrap', lineHeight: 1.22, fontSize: 60, fontWeight: 900, color: '#ffffff', textShadow: '0 4px 18px rgba(8,24,60,.5)', opacity: interpolate(frame, [150, 156, 384, 390], [1, 0, 0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />
-			<ShaderWeatherText name="현재 제목" delay={15} duration={50} intensity={1} clear="하늘이 맑아요" clouds="구름이 떠 있어요" rain="비가 내려요" thunder="천둥이 쳐요" snow="눈이 내려요" mist="시야가 흐려요" style={{position: 'absolute', top: 295, left: 72, width: 936, textAlign: 'center', whiteSpace: 'nowrap', lineHeight: 1.22, fontSize: 104, fontWeight: 900, letterSpacing: -4, color: '#FFD43B', textShadow: '0 4px 18px rgba(8,24,60,.5)', opacity: interpolate(frame, [150, 156, 384, 390], [1, 0, 0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />
-			<Interactive.Div name="현재 날씨 카드" style={{position: 'absolute', left: 84, top: 735, width: 912, height: 510, borderRadius: 56, overflow: 'hidden', color: '#ffffff', padding: '44px 54px', boxSizing: 'border-box', background: 'linear-gradient(135deg, rgba(255,255,255,.30), rgba(255,255,255,.10)), rgba(20,50,100,.26)', backdropFilter: 'blur(14px) saturate(1.3)', border: '2px solid rgba(255,255,255,.6)', boxShadow: '0 30px 70px rgba(10,30,80,.28)', opacity: interpolate(frame, [150, 156, 384, 390], [1, 0, 0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}), scale: interpolate(frame, [0, 30], [0.96, 1], {easing: Easing.spring({damping: 16}), extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
+		<div style={{display: frame >= 249 && frame < 549 ? 'none' : 'contents'}}>
+			<ShaderText name="현재 제목 위" delay={0} duration={40} intensity={1} text="지금 {지역}" style={{position: 'absolute', top: 222, left: 72, width: 936, textAlign: 'center', whiteSpace: 'nowrap', lineHeight: 1.22, fontSize: 60, fontWeight: 900, color: '#ffffff', textShadow: '0 4px 18px rgba(8,24,60,.5)', opacity: interpolate(frame, [243, 249, 549, 555], [1, 0, 0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />
+			<ShaderWeatherText name="현재 제목" delay={15} duration={50} intensity={1} clear="하늘이 맑아요" clouds="구름이 떠 있어요" rain="비가 내려요" thunder="천둥이 쳐요" snow="눈이 내려요" mist="시야가 흐려요" style={{position: 'absolute', top: 295, left: 72, width: 936, textAlign: 'center', whiteSpace: 'nowrap', lineHeight: 1.22, fontSize: 104, fontWeight: 900, letterSpacing: -4, color: '#FFD43B', textShadow: '0 4px 18px rgba(8,24,60,.5)', opacity: interpolate(frame, [243, 249, 549, 555], [1, 0, 0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />
+			<Interactive.Div name="현재 날씨 카드" style={{position: 'absolute', left: 84, top: 735, width: 912, height: 510, borderRadius: 56, overflow: 'hidden', color: '#ffffff', padding: '44px 54px', boxSizing: 'border-box', background: 'linear-gradient(135deg, rgba(255,255,255,.30), rgba(255,255,255,.10)), rgba(20,50,100,.26)', backdropFilter: 'blur(14px) saturate(1.3)', border: '2px solid rgba(255,255,255,.6)', boxShadow: '0 30px 70px rgba(10,30,80,.28)', opacity: interpolate(frame, [243, 249, 549, 555], [1, 0, 0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}), scale: interpolate(frame, [0, 30], [0.96, 1], {easing: Easing.spring({damping: 16}), extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
 				<Shine />
 				<div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
 					<Text name="지역" text="{지역}" style={{fontSize: 46, fontWeight: 900, color: '#ffffff', textShadow: '0 4px 18px rgba(8,24,60,.5)'}} />
@@ -460,9 +460,9 @@ const WeekScene: React.FC = () => {
 	const {week} = useInfo();
 	return (
 		<>
-			<Text name="1주일 제목 위" text="{지역}" style={{position: 'absolute', top: 222, left: 72, width: 936, textAlign: 'center', whiteSpace: 'nowrap', lineHeight: 1.22, fontSize: 60, fontWeight: 900, color: '#ffffff', textShadow: '0 4px 18px rgba(8,24,60,.5)', opacity: interpolate(frame, [6, 12, 228, 234], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />
-			<Text name="1주일 제목" text="지난 1주일 날씨" style={{position: 'absolute', top: 295, left: 72, width: 936, textAlign: 'center', whiteSpace: 'nowrap', lineHeight: 1.22, fontSize: 104, fontWeight: 900, letterSpacing: -4, color: '#FFD43B', textShadow: '0 4px 18px rgba(8,24,60,.5)', opacity: interpolate(frame, [6, 12, 228, 234], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />
-			<Interactive.Div name="1주일 카드" style={{position: 'absolute', left: 60, top: 715, width: 960, height: 560, borderRadius: 56, color: '#ffffff', padding: '34px 32px', boxSizing: 'border-box', background: 'linear-gradient(135deg, rgba(255,255,255,.30), rgba(255,255,255,.10)), rgba(20,50,100,.34)', backdropFilter: 'blur(14px) saturate(1.3)', border: '2px solid rgba(255,255,255,.6)', boxShadow: '0 30px 70px rgba(10,30,80,.28)', textShadow: '0 4px 18px rgba(8,24,60,.5)', opacity: interpolate(frame, [6, 12, 228, 234], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
+			<Text name="1주일 제목 위" text="{지역}" style={{position: 'absolute', top: 222, left: 72, width: 936, textAlign: 'center', whiteSpace: 'nowrap', lineHeight: 1.22, fontSize: 60, fontWeight: 900, color: '#ffffff', textShadow: '0 4px 18px rgba(8,24,60,.5)', opacity: interpolate(frame, [6, 12, 300, 306], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />
+			<Text name="1주일 제목" text="지난 1주일 날씨" style={{position: 'absolute', top: 295, left: 72, width: 936, textAlign: 'center', whiteSpace: 'nowrap', lineHeight: 1.22, fontSize: 104, fontWeight: 900, letterSpacing: -4, color: '#FFD43B', textShadow: '0 4px 18px rgba(8,24,60,.5)', opacity: interpolate(frame, [6, 12, 300, 306], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />
+			<Interactive.Div name="1주일 카드" style={{position: 'absolute', left: 60, top: 715, width: 960, height: 560, borderRadius: 56, color: '#ffffff', padding: '34px 32px', boxSizing: 'border-box', background: 'linear-gradient(135deg, rgba(255,255,255,.30), rgba(255,255,255,.10)), rgba(20,50,100,.34)', backdropFilter: 'blur(14px) saturate(1.3)', border: '2px solid rgba(255,255,255,.6)', boxShadow: '0 30px 70px rgba(10,30,80,.28)', textShadow: '0 4px 18px rgba(8,24,60,.5)', opacity: interpolate(frame, [6, 12, 300, 306], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
 				{week ? <>
 					<Text name="기간" text="{시작일} ~ {종료일}" style={{fontSize: 40, fontWeight: 900, padding: '0 16px', color: '#ffffff'}} />
 					<div style={{display: 'flex', marginTop: 14}}>
@@ -505,13 +505,24 @@ export const WeatherVideo: React.FC<WeatherVideoProps> = ({weather: w, error}) =
 					<Falling name="비·눈·안개" amount={1} />
 					<Wanderer name="날씨 캐릭터" size={280} rangeX={345} rangeY={530} />
 					<NowScene />
-					<Sequence name="지난 1주일" from={150} durationInFrames={240}><WeekScene /></Sequence>
+					<Sequence name="지난 1주일" from={243} durationInFrames={306}><WeekScene /></Sequence>
 					<Track name="자막">
-						<WeatherCaption name="날씨 조언 자막" from={45} durationInFrames={105} seconds={3} highlight="#FFD43B" highlightText="#0E1A2B" clear="맑은 하늘 한번 올려다보세요" clouds="구름 구경하며 천천히 걸어요" rain="나갈 때 우산 꼭 챙기세요" thunder="천둥이 칠 땐 실내에 계세요" snow="미끄러운 길 천천히 걸으세요" mist="운전할 땐 앞을 잘 살피세요" style={{top: 1300, fontSize: 64, fontWeight: 900, color: '#ffffff', backgroundColor: 'rgba(14,34,72,.45)', borderRadius: 32}} />
-						{w.week && <Caption name="최고 기온 자막" from={165} durationInFrames={110} seconds={3} highlight="#FFD43B" highlightText="#0E1A2B" text="##최고 기온은 {최고요일}요일 {최고기온}°" style={{top: 1300, fontSize: 64, fontWeight: 900, color: '#ffffff', backgroundColor: 'rgba(14,34,72,.45)', borderRadius: 32}} />}
-						{w.week && <Caption name="최저 기온 자막" from={275} durationInFrames={110} seconds={3} highlight="#FFD43B" highlightText="#0E1A2B" text="%%최저 기온은 {최저요일}요일 {최저기온}°" style={{top: 1300, fontSize: 64, fontWeight: 900, color: '#ffffff', backgroundColor: 'rgba(14,34,72,.45)', borderRadius: 32}} />}
-						<Caption name="마무리 자막" from={390} durationInFrames={60} seconds={1.9} highlight="#FFD43B" highlightText="#0E1A2B" text="오늘도 좋은 하루 보내세요" style={{top: 1300, fontSize: 64, fontWeight: 900, color: '#ffffff', backgroundColor: 'rgba(14,34,72,.45)', borderRadius: 32}} />
+						<Caption name="요약 자막 1" from={0} durationInFrames={67} seconds={2} highlight="#FFD43B" highlightText="#0E1A2B" text="지금 서울은 맑고," style={{top: 1300, fontSize: 64, fontWeight: 900, color: '#ffffff', backgroundColor: 'rgba(14,34,72,.45)', borderRadius: 32}} />
+						<Caption name="요약 자막 2" from={67} durationInFrames={45} seconds={1.3} highlight="#FFD43B" highlightText="#0E1A2B" text="기온은 1도예요" style={{top: 1300, fontSize: 64, fontWeight: 900, color: '#ffffff', backgroundColor: 'rgba(14,34,72,.45)', borderRadius: 32}} />
+						<Caption name="요약 자막 3" from={112} durationInFrames={78} seconds={2.3} highlight="#FFD43B" highlightText="#0E1A2B" text="체감 온도는 영하 2도로," style={{top: 1300, fontSize: 64, fontWeight: 900, color: '#ffffff', backgroundColor: 'rgba(14,34,72,.45)', borderRadius: 32}} />
+						<Caption name="요약 자막 4" from={190} durationInFrames={53} seconds={1.5} highlight="#FFD43B" highlightText="#0E1A2B" text="조금 더 춥게 느껴져요" style={{top: 1300, fontSize: 64, fontWeight: 900, color: '#ffffff', backgroundColor: 'rgba(14,34,72,.45)', borderRadius: 32}} />
+						<Caption name="요약 자막 5" from={250} durationInFrames={68} seconds={2.3} highlight="#FFD43B" highlightText="#0E1A2B" text="지난주에는 수요일이 9도로" style={{top: 1300, fontSize: 64, fontWeight: 900, color: '#ffffff', backgroundColor: 'rgba(14,34,72,.45)', borderRadius: 32}} />
+						<Caption name="요약 자막 6" from={318} durationInFrames={46} seconds={1.3} highlight="#FFD43B" highlightText="#0E1A2B" text="가장 포근했어요" style={{top: 1300, fontSize: 64, fontWeight: 900, color: '#ffffff', backgroundColor: 'rgba(14,34,72,.45)', borderRadius: 32}} />
+						<Caption name="요약 자막 7" from={364} durationInFrames={36} seconds={1} highlight="#FFD43B" highlightText="#0E1A2B" text="토요일에는" style={{top: 1300, fontSize: 64, fontWeight: 900, color: '#ffffff', backgroundColor: 'rgba(14,34,72,.45)', borderRadius: 32}} />
+						<Caption name="요약 자막 8" from={400} durationInFrames={71} seconds={1.8} highlight="#FFD43B" highlightText="#0E1A2B" text="영하 14도까지 떨어졌고," style={{top: 1300, fontSize: 64, fontWeight: 900, color: '#ffffff', backgroundColor: 'rgba(14,34,72,.45)', borderRadius: 32}} />
+						<Caption name="요약 자막 9" from={471} durationInFrames={41} seconds={1.4} highlight="#FFD43B" highlightText="#0E1A2B" text="일요일과 월요일에는" style={{top: 1300, fontSize: 64, fontWeight: 900, color: '#ffffff', backgroundColor: 'rgba(14,34,72,.45)', borderRadius: 32}} />
+						<Caption name="요약 자막 10" from={512} durationInFrames={34} seconds={1} highlight="#FFD43B" highlightText="#0E1A2B" text="눈이 내렸어요" style={{top: 1300, fontSize: 64, fontWeight: 900, color: '#ffffff', backgroundColor: 'rgba(14,34,72,.45)', borderRadius: 32}} />
+						<Caption name="요약 자막 11" from={553} durationInFrames={77} seconds={1.7} highlight="#FFD43B" highlightText="#0E1A2B" text="따뜻하게 입고 나가세요" style={{top: 1300, fontSize: 64, fontWeight: 900, color: '#ffffff', backgroundColor: 'rgba(14,34,72,.45)', borderRadius: 32}} />
 					</Track>
+					{/* 소희 요약 음성: 저장된 날씨(weather-voice.data.json) 값을 읽은 녹음 */}
+					<Sequence layout="none" name={"소희 요약 음성"}>
+						<Precomposition2 />
+					</Sequence>
 					<Interactive.Div name="자료 출처" style={{position: 'absolute', top: 1436, left: 0, right: 0, margin: '0 auto', width: 'max-content', fontSize: 26, fontWeight: 700, color: '#ffffff', backgroundColor: 'rgba(14,34,72,.45)', borderRadius: 16, padding: '4px 16px'}}>날씨 자료: OpenWeather · Open-Meteo</Interactive.Div>
 				</AbsoluteFill>
 			</InfoContext.Provider>
@@ -561,3 +572,17 @@ export const WeatherVideo: React.FC<WeatherVideoProps> = ({weather: w, error}) =
 		</>
 	);
 };
+
+export function Precomposition2() {
+	return (
+		<>
+			<Track name="소희 요약 음성">
+				<Sequence name="요약 지금 날씨" layout="none" from={4} durationInFrames={107}><Audio src={staticFile('weather-summary/1.wav')} /></Sequence>
+				<Sequence name="요약 체감 온도" layout="none" from={114} durationInFrames={127}><Audio src={staticFile('weather-summary/2.wav')} /></Sequence>
+				<Sequence name="요약 포근한 날" layout="none" from={252} durationInFrames={112}><Audio src={staticFile('weather-summary/3.wav')} /></Sequence>
+				<Sequence name="요약 추운 날과 눈" layout="none" from={366} durationInFrames={177}><Audio src={staticFile('weather-summary/4.wav')} /></Sequence>
+				<Sequence name="요약 마무리" layout="none" from={555} durationInFrames={75}><Audio src={staticFile('weather-summary/5.wav')} /></Sequence>
+			</Track>
+		</>
+	);
+}

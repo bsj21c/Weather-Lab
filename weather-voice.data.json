@@ -1,0 +1,56 @@
+{
+ "place": "서울시청",
+ "week": [
+  {
+   "date": "2026-12-23",
+   "kind": "clouds",
+   "max": 9,
+   "min": 1
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "clouds",
+   "max": 6,
+   "min": -2
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "clouds",
+   "max": 1,
+   "min": -11
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "clear",
+   "max": -8,
+   "min": -14
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "snow",
+   "max": -2,
+   "min": -12
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "snow",
+   "max": 3,
+   "min": -2
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "clear",
+   "max": 2,
+   "min": -6
+  }
+ ],
+ "fallback": true,
+ "kind": "clear",
+ "label": "맑음",
+ "night": false,
+ "temp": 1,
+ "feels": -2,
+ "humidity": 69,
+ "wind": 2.6,
+ "time": "오전 10:58"
+}
